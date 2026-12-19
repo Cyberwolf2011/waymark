@@ -1,0 +1,21 @@
+# Waymark — Zero-Knowledge E2EE Personal Location Timeline
+# Pure-Go `FROM scratch` container (~12 MB) compatible with Linux x86_64, ARM64,
+# and Synology DSM 7.2+ Container Manager (including Linux Kernel 4.4 / DS218+).
+services:
+  waymark:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: waymark
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-26841}:8080"
+    environment:
+      PORT: "${PORT:-8080}"
+      DATA_DIR: "${DATA_DIR:-/data}"
+      INITIAL_INVITE_CODE: "${INITIAL_INVITE_CODE:-}"
+      TRUST_PROXY: "${TRUST_PROXY:-true}"
+      TZ: "${TZ:-UTC}"
+    volumes:
+      - ./data:/data
+    mem_limit: 512m

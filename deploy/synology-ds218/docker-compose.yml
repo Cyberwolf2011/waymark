@@ -1,0 +1,20 @@
+# Synology DS218+ Container Manager (DSM 7.2+, Linux Kernel 4.4, 6 GB RAM)
+# Pure-Go scratch container (~12 MB, no glibc/musl/gosu)
+services:
+  waymark-server:
+    build:
+      context: ../../server
+      dockerfile: Dockerfile
+    container_name: waymark-server
+    restart: unless-stopped
+    ports:
+      - "26841:8080"
+    environment:
+      PORT: "8080"
+      DATA_DIR: "/data"
+      INITIAL_INVITE_CODE: ""
+      TRUST_PROXY: "true"
+      TZ: "Europe/Berlin"
+    volumes:
+      - ./data:/data
+    mem_limit: 512m
